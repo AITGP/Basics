@@ -21,13 +21,13 @@ OUTPUT_DIR="/backup/git_respaldo/git_logs"
 mkdir -p "$OUTPUT_DIR"
 
 # Commits: ID | Autor | Fecha | Mensaje
-/usr/local/bin/git log --pretty=format:"%H|%an|%ad|%s" --date=iso > "$OUTPUT_DIR/commits.log"
+/usr/local/bin/git log --since="1 days ago" --pretty=format:"%H|%an|%ad|%s" --date=iso > "$OUTPUT_DIR/commits.log"
 
 # Archivos modificados por commit
-/usr/local/bin/git log --name-status --pretty=format:"---%H" > "$OUTPUT_DIR/files.log"
+/usr/local/bin/git log --since="1 days ago" --name-status --pretty=format:"---%H" > "$OUTPUT_DIR/files.log"
 
 # Diffs completos por commit
-/usr/local/bin/git log --pretty=format:"---%H" --patch > "$OUTPUT_DIR/diffs.log"
+/usr/local/bin/git log --since="1 days ago" --pretty=format:"---%H" --patch > "$OUTPUT_DIR/diffs.log"
 
 # -------------------------------
 # Paso 3: Ejecutar script Python

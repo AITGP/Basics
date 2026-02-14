@@ -11,10 +11,13 @@ select COMMIT_ID,
 
 --FILES --INTEREACTIVE REGION
 select COMMIT_ID,
-       decode(STATUS,'D','ELIMINAR ARCHIVO','M','MODIFICAR ARCHIVO','A','AGREGAR ARCHIVO','OTROS') STATUS,
-       FILENAME, '' VISUALIZAR
+    decode(STATUS,'D','ARCHIVO ELIMINADO','M','ARCHIVO MODIFICADO','A','ARCHIVO AGREGADO','OTROS') STATUS,
+    FILENAME, '' VISUALIZAR,
+    decode(STATUS,'D','red','M','blue','A','green','black') STA_COLOR
   from GIT_FILES
  where commit_id = :P47_COMMIT;
+ --COLUMN FORMATING  --STATUS
+ --<span style="color:#STA_COLOR#; font-weight: bold;">#STATUS#</span>
 
 --DIFFS --PLSQL DYNAMIC CONTENT
 DECLARE
